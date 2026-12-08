@@ -25,6 +25,7 @@ Each arrow is one new ledger version written by whoever caused it, so a request'
 | Escalation | escalates when exposure ≥ materiality or any boundary trigger fires; `no_decision_right` when no limit exists (the request is rejected); `exposure_unknown` when none is stated; otherwise stays local. Above the delegated limit, or escalated, or unknown exposure: owner only |
 | Approval | A person or service holding an approver role. **Never the requester. Never an agent**, whatever roles it holds. W2 setpoints: a named **person**, every time |
 | Irreversible | `reversible: false` needs approval one level above the owner (`aboveOwnerRole`), and can never be rolled back |
+| Changing a limit (NX-28) | A change to an AuthorityLimit is itself a W1 request through `LimitAdapter` (register it under `AUTHORITY_SYSTEM`): validated before anyone is asked, approved only by `aboveOwnerRole`, never by the owner or the roles the limit constrains. A limit with no role above its owner changes only in the site config |
 | Freshness | Applied only if the record is still at the version the request was raised against (`If-Match`). If it moved, rejected: the newer value stands |
 | Read-back | The target is read after the write. A mismatch is compensated at once with the recorded prior value, no approval needed, because the approved state never existed |
 | Rollback | A new request that `compensates` a verified one, approved like any other; the original stays verified |
